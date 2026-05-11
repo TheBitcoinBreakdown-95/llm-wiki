@@ -64,6 +64,8 @@ There is no ambient project focus — pass `--project` explicitly when you want 
 
 ### Parse $ARGUMENTS
 
+**If `$ARGUMENTS` is empty (or contains only flags with no source URL/path/text):** default to `--inbox` mode. Do not ask the user what to ingest — `/wiki:ingest` with no args means "process whatever I've already dropped in." When the wiki resolved to the hub with no `--wiki`, scan the `inbox/` folder of every topic wiki listed in `wikis.json`, then process all found items as a single batch using the inbox routing protocol below (items grouped by their source topic, OR re-routed via the classification table if the user wants). If every inbox is empty, report which inboxes were checked and where to drop files. Never fall back to asking the user for a source.
+
 - **--new-topic <name>**: Create a new topic wiki and ingest the source into it. Works from any directory. Derives the wiki slug from the name (e.g., "knives" → `knives`, "machine learning" → `machine-learning`).
 - **--inbox**: Process all files in the wiki's `inbox/` directory
 - **--keep**: When processing inbox, keep originals (move to .processed/ instead of deleting)
